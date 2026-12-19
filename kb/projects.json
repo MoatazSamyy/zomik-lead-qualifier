@@ -1,0 +1,104 @@
+{
+  "_notice": "DEMO DATA. Every project, developer, price and date in this file is invented for testing. Replace all of it with the brokerage's real inventory before going live.",
+  "brokerage": {
+    "name": "Demo Brokerage",
+    "office_address": "Demo office, 90th Street, New Cairo",
+    "office_hours": "Saturday to Thursday, 10:00 to 19:00. Closed Friday.",
+    "viewing_days": "Saturday to Thursday, by appointment",
+    "languages": ["Arabic", "English"]
+  },
+  "currency": "EGP",
+  "prices_last_updated": "2026-12-19",
+  "projects_for_sale": [
+    {
+      "id": "zomik-heights",
+      "name": "Zomik Heights",
+      "area": "New Cairo",
+      "developer": "Demo Developments",
+      "location_notes": "Fifth Settlement, 10 minutes from the AUC campus, direct access to the Middle Ring Road.",
+      "delivery": "Q4 2028",
+      "finishing": "Apartments semi-finished. Townhouses and villas core and shell.",
+      "amenities": ["Clubhouse", "Gym", "Swimming pools", "Kids area", "Commercial strip", "24-hour security"],
+      "maintenance_deposit": "8% of unit price, paid at delivery",
+      "units": [
+        {"type": "Apartment", "size_sqm": [110, 220], "bedrooms": [2, 3], "starting_price": 6000000, "availability": "Available"},
+        {"type": "Townhouse", "size_sqm": [200, 280], "bedrooms": [3, 4], "starting_price": 12500000, "availability": "Limited"},
+        {"type": "Villa", "size_sqm": [300, 420], "bedrooms": [4, 5], "starting_price": 19000000, "availability": "Available"}
+      ],
+      "payment_plans": [
+        {"name": "Standard", "down_payment_pct": 10, "years": 8, "installments": "Equal quarterly"},
+        {"name": "Low down payment", "down_payment_pct": 5, "years": 7, "installments": "Equal quarterly"},
+        {"name": "Cash", "cash_discount_pct": 20}
+      ]
+    },
+    {
+      "id": "palm-gate",
+      "name": "Palm Gate",
+      "area": "Sheikh Zayed",
+      "developer": "Westside Demo Properties",
+      "location_notes": "New Zayed, 5 minutes from the Dabaa Road, 15 minutes from Mall of Arabia.",
+      "delivery": "Q2 2029",
+      "finishing": "Apartments fully finished. Townhouses, twin houses and villas core and shell.",
+      "amenities": ["Central park", "Sports club", "Lagoons", "School plot", "Medical centre", "24-hour security"],
+      "maintenance_deposit": "10% of unit price, paid at delivery",
+      "units": [
+        {"type": "Apartment", "size_sqm": [120, 210], "bedrooms": [2, 3], "starting_price": 7200000, "availability": "Available"},
+        {"type": "Townhouse", "size_sqm": [190, 270], "bedrooms": [3, 4], "starting_price": 11000000, "availability": "Available"},
+        {"type": "Twin house", "size_sqm": [250, 340], "bedrooms": [4], "starting_price": 15500000, "availability": "Limited"},
+        {"type": "Villa", "size_sqm": [300, 500], "bedrooms": [4, 5, 6], "starting_price": 21000000, "availability": "Available"}
+      ],
+      "payment_plans": [
+        {"name": "Standard", "down_payment_pct": 10, "years": 7, "installments": "Equal quarterly"},
+        {"name": "Cash", "cash_discount_pct": 15}
+      ]
+    },
+    {
+      "id": "capital-park",
+      "name": "Capital Park Residences",
+      "area": "New Capital",
+      "developer": "Capital Demo Group",
+      "location_notes": "R7 district, 10 minutes from the Green River and the Diplomatic Quarter.",
+      "delivery": "Q3 2027",
+      "finishing": "Fully finished",
+      "amenities": ["Landscaped park", "Gym", "Retail podium", "Underground parking", "24-hour security"],
+      "maintenance_deposit": "8% of unit price, paid at delivery",
+      "units": [
+        {"type": "Studio", "size_sqm": [50, 75], "bedrooms": [0], "starting_price": 2100000, "availability": "Available"},
+        {"type": "Apartment", "size_sqm": [100, 200], "bedrooms": [2, 3], "starting_price": 3900000, "availability": "Available"},
+        {"type": "Commercial", "size_sqm": [40, 150], "bedrooms": [], "starting_price": 3200000, "availability": "Limited"}
+      ],
+      "payment_plans": [
+        {"name": "Standard", "down_payment_pct": 10, "years": 10, "installments": "Equal quarterly"},
+        {"name": "Cash", "cash_discount_pct": 25}
+      ]
+    },
+    {
+      "id": "sahel-bay",
+      "name": "Sahel Bay",
+      "area": "North Coast",
+      "developer": "Coastline Demo Developments",
+      "location_notes": "Ras El Hekma, kilometre 190 on the Alexandria to Matrouh road, 500 metres of beachfront.",
+      "delivery": "Q2 2028",
+      "finishing": "Chalets fully finished. Twin houses and villas semi-finished.",
+      "amenities": ["Private beach", "Crystal lagoons", "Beach clubhouse", "Hotel", "Water sports", "24-hour security"],
+      "maintenance_deposit": "10% of unit price, paid at delivery",
+      "units": [
+        {"type": "Chalet", "size_sqm": [70, 160], "bedrooms": [1, 2, 3], "starting_price": 6300000, "availability": "Available"},
+        {"type": "Twin house", "size_sqm": [220, 300], "bedrooms": [3, 4], "starting_price": 19500000, "availability": "Limited"},
+        {"type": "Villa", "size_sqm": [280, 400], "bedrooms": [4, 5], "starting_price": 26000000, "availability": "Sold out"}
+      ],
+      "payment_plans": [
+        {"name": "Standard", "down_payment_pct": 5, "years": 8, "installments": "Equal quarterly"},
+        {"name": "Cash", "cash_discount_pct": 20}
+      ]
+    }
+  ],
+  "units_for_rent": [
+    {"id": "rent-001", "area": "New Cairo", "type": "Apartment", "size_sqm": 160, "bedrooms": 3, "furnished": true, "monthly_rent": 55000, "minimum_term_months": 12, "availability": "Available"},
+    {"id": "rent-002", "area": "New Cairo", "type": "Studio", "size_sqm": 60, "bedrooms": 0, "furnished": true, "monthly_rent": 25000, "minimum_term_months": 6, "availability": "Available"},
+    {"id": "rent-003", "area": "Sheikh Zayed", "type": "Townhouse", "size_sqm": 220, "bedrooms": 3, "furnished": false, "monthly_rent": 70000, "minimum_term_months": 12, "availability": "Available"},
+    {"id": "rent-004", "area": "Sheikh Zayed", "type": "Villa", "size_sqm": 380, "bedrooms": 5, "furnished": true, "monthly_rent": 110000, "minimum_term_months": 12, "availability": "Rented"},
+    {"id": "rent-005", "area": "New Capital", "type": "Apartment", "size_sqm": 150, "bedrooms": 3, "furnished": false, "monthly_rent": 35000, "minimum_term_months": 12, "availability": "Available"},
+    {"id": "rent-006", "area": "North Coast", "type": "Chalet", "size_sqm": 120, "bedrooms": 2, "furnished": true, "monthly_rent": 90000, "minimum_term_months": 1, "availability": "Summer season only"}
+  ]
+}

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead qualifier demo</title>
+<meta name="claude:search" content="A progress demo for a real estate lead qualifier. Pick one of 33 sample WhatsApp conversations in Egyptian Arabic or English, or type your own, change the buyer's answers and watch the lead score as Hot, Warm, Cold or Junk with the reasons. A phone-style chat sits beside an answers form and a score card, under a list of build steps. Also a lead scoring calculator and a project status page.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a status ledger on top, then the working pair the real /demo will have: the chat on one side, the answers and the score on the other. */
+:root {
+  --paper: #f3f5f1;
+  --surface: #ffffff;
+  --ink: #17211d;
+  --muted: #5d6b65;
+  --line: #d7ded8;
+  --accent: #0c6b58;
+  --accent-ink: #ffffff;
+  --bubble-bot: #e9eeea;
+  --bubble-buyer: #d4efdf;
+  --hot: #b93a12;
+  --hot-bg: #fbe6dc;
+  --warm: #8a5a00;
+  --warm-bg: #fbefc9;
+  --cold: #1f5c99;
+  --cold-bg: #dfecf9;
+  --junk: #55605b;
+  --junk-bg: #e4e8e5;
+  --display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1513;
+    --surface: #171f1b;
+    --ink: #e6eee9;
+    --muted: #98a9a0;
+    --line: #2a3730;
+    --accent: #56cfa9;
+    --accent-ink: #062019;
+    --bubble-bot: #212c27;
+    --bubble-buyer: #174534;
+    --hot: #ff9b78;
+    --hot-bg: #46200f;
+    --warm: #f0c659;
+    --warm-bg: #3d3008;
+    --cold: #8fc0f2;
+    --cold-bg: #12304e;
+    --junk: #aab6b0;
+    --junk-bg: #2a332f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1513;
+  --surface: #171f1b;
+  --ink: #e6eee9;
+  --muted: #98a9a0;
+  --line: #2a3730;
+  --accent: #56cfa9;
+  --accent-ink: #062019;
+  --bubble-bot: #212c27;
+  --bubble-buyer: #174534;
+  --hot: #ff9b78;
+  --hot-bg: #46200f;
+  --warm: #f0c659;
+  --warm-bg: #3d3008;
+  --cold: #8fc0f2;
+  --cold-bg: #12304e;
+  --junk: #aab6b0;
+  --junk-bg: #2a332f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--body);
+}
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 22px; font-weight: 700; }
+h3 { font-size: 15px; font-weight: 600; font-family: var(--body); }
+p { margin: 0; }
+.lede { max-width: 65ch; color: var(--muted); margin-top: 10px; }
+.note { color: var(--muted); font-size: 14px; max-width: 70ch; }
+.section-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+/* Status */
+.status { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; padding-top: 0; }
+.steps li:last-child { padding-bottom: 0; }
+.steps .num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
+.steps small { display: block; color: var(--muted); font-size: 13px; }
+.chip { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip.next { border-color: var(--accent); color: var(--accent); }
+.proof { display: flex; flex-direction: column; gap: 14px; }
+.proof div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.proof b { font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+.proof .open b { color: var(--hot); }
+.proof span { font-size: 14px; }
+.proof small { display: block; color: var(--muted); font-size: 13px; }
+
+/* Tool */
+.tool { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > label, .field > .label { font-size: 13px; font-weight: 600; color: var(--muted); }
+select, input[type="text"], input[type="number"] {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  min-height: 40px;
+}
+button {
+  font: 600 14px var(--body);
+  border-radius: 7px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 9px 14px;
+  min-height: 40px;
+  cursor: pointer;
+}
+button.quiet { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: default; }
+:is(select, input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.phone { display: flex; flex-direction: column; gap: 12px; }
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+.bubble { max-width: 86%; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.bubble.bot { align-self: flex-start; background: var(--bubble-bot); border-bottom-left-radius: 3px; }
+.bubble.buyer { align-self: flex-end; background: var(--bubble-buyer); border-bottom-right-radius: 3px; }
+.bubble .who { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.about { font-size: 14px; color: var(--muted); }
+.compose { display: flex; gap: 8px; }
+.compose input { flex: 1; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ai-status { font-size: 14px; min-height: 21px; }
+.ai-status.bad { color: var(--hot); }
+
+.answers { display: flex; flex-direction: column; gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.wide { grid-column: 1 / -1; }
+.hint { font-size: 13px; color: var(--muted); min-height: 20px; }
+.tries { display: flex; flex-wrap: wrap; gap: 6px; }
+.tries button { min-height: 30px; padding: 3px 10px; font-weight: 500; background: transparent; color: var(--ink); border-color: var(--line); }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.checks input { margin-top: 4px; accent-color: var(--accent); }
+.source { font-size: 13px; color: var(--muted); }
+
+.score { border-left: 6px solid var(--tone); background: var(--surface); border-radius: 10px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.score[data-score="Hot"] { --tone: var(--hot); --tone-bg: var(--hot-bg); }
+.score[data-score="Warm"] { --tone: var(--warm); --tone-bg: var(--warm-bg); }
+.score[data-score="Cold"] { --tone: var(--cold); --tone-bg: var(--cold-bg); }
+.score[data-score="Junk"] { --tone: var(--junk); --tone-bg: var(--junk-bg); }
+.score-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.badge { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--tone); background: var(--tone-bg); padding: 2px 16px; border-radius: 8px; }
+.five { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.five li { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); }
+.five li.in { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
+.reasons { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.floor { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.missing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.missing ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 820px) {
+  .status, .tool, .missing { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 28px; }
+}
+@media (max-width: 440px) {
+  .grid, .checks { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 26px minmax(0, 1fr); }
+  .steps .chip { grid-column: 2; justify-self: start; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Lead qualifier: where the build stands</h1>
+    <p class="lede">Three of eight build steps are done. This page runs the project's own scoring and budget-reading code, so what you see below is what the app will do with a lead's answers. Figures as of 19 December 2026.</p>
+  </header>
+
+  <section aria-labelledby="status-title">
+    <div class="section-head"><h2 id="status-title">Build status</h2></div>
+    <div class="status">
+      <div class="card">
+        <ol class="steps">
+          <li><span class="num">1</span><span>Project setup, database, settings</span><span class="chip done">Done</span></li>
+          <li><span class="num">2</span><span>Google Sheet sync and its retry queue</span><span class="chip done">Done</span></li>
+          <li><span class="num">3</span><span>Scoring, and reading answers from a chat<small>Built. Waiting for your review, and for a first run on the real AI model.</small></span><span class="chip done">Done</span></li>
+          <li><span class="num">4</span><span>Conversation engine and the real demo chat<small>The bot's own messages arrive here.</small></span><span class="chip next">Next</span></li>
+          <li><span class="num">13</span><span>Customer service agent</span><span class="chip">Later</span></li>
+          <li><span class="num">5</span><span>Simulate 20 leads, metrics and alerts</span><span class="chip">Later</span></li>
+          <li><span class="num">6</span><span>Nudges after 1 hour and 24 hours</span><span class="chip">Later</span></li>
+          <li><span class="num">7</span><span>Real WhatsApp, Meta lead forms, website form</span><span class="chip">Later</span></li>
+        </ol>
+      </div>
+      <div class="card proof">
+        <h3>What has been proven</h3>
+        <div><b>601</b><span>automated tests pass<small>No accounts needed. They cover the database, the sheet rules, scoring and reading.</small></span></div>
+        <div><b>7 of 7</b><span>live Google Sheet tests pass<small>Run on the test copy with your service account. Column M untouched.</small></span></div>
+        <div><b>29 of 29</b><span>deliberately broken rules were caught<small>Each scoring and reading rule was broken on purpose to confirm a test fails.</small></span></div>
+        <div class="open"><b>0 of 33</b><span>conversations read by the app's AI model<small>Not run yet. The app has no Anthropic access on this machine.</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tool-title">
+    <div class="section-head">
+      <h2 id="tool-title">Try it: a conversation, its answers, its score</h2>
+      <p class="note">Pick one of the 33 test conversations or write your own. Change any answer on the right and the score updates at once, with the reasons.</p>
+    </div>
+    <div class="tool">
+      <div class="card phone">
+        <div class="field">
+          <label for="case">Conversation</label>
+          <select id="case"></select>
+        </div>
+        <p class="about" id="about"></p>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="compose" id="compose" hidden>
+          <input type="text" id="message" autocomplete="off" dir="auto" aria-label="Your message as the buyer" placeholder="Write as the buyer, in Arabic or English">
+          <button type="submit" id="send">Send</button>
+        </form>
+        <div class="row">
+          <button type="button" id="read" disabled>Read it with Claude</button>
+          <button type="button" class="quiet" id="reset">Put the expected answers back</button>
+        </div>
+        <p class="ai-status" id="ai-status" role="status"></p>
+        <p class="note" id="ai-note">Reading a chat needs an AI model. Here that is Claude inside this page, standing in for the app's own model call (claude-haiku-5-5), which has not run yet. The bot does not reply here: its messages are step 4.</p>
+      </div>
+
+      <div class="answers">
+        <div class="score" id="score" data-score="Warm" aria-live="polite">
+          <div class="score-top">
+            <span class="badge" id="badge">Warm</span>
+            <ul class="five" id="five" aria-label="The five answers"></ul>
+          </div>
+          <ul class="reasons" id="reasons"></ul>
+          <p class="floor" id="floor"></p>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h3>The buyer's answers</h3>
+            <p class="source" id="source"></p>
+          </div>
+          <div class="grid">
+            <div class="field"><label for="buyOrRent">Buy or rent</label><select id="buyOrRent"></select></div>
+            <div class="field"><label for="purpose">Purpose</label><select id="purpose"></select></div>
+            <div class="field"><label for="area">Area</label><select id="area"></select></div>
+            <div class="field"><label for="unitType">Unit type</label><select id="unitType"></select></div>
+            <div class="field"><label for="timeline">Timeline</label><select id="timeline"></select></div>
+            <div class="field"><label for="paymentMethod">Payment</label><select id="paymentMethod"></select></div>
+            <div class="field wide">
+              <label for="budget">Budget, in the buyer's own words</label>
+              <input type="text" id="budget" autocomplete="off" dir="auto" placeholder="٥ مليون">
+              <p class="hint" id="budget-hint"></p>
+              <div class="tries" id="tries" aria-label="Budgets to try"></div>
+            </div>
+            <div class="field wide">
+              <span class="label">Other things the conversation shows</span>
+              <div class="checks">
+                <label><input type="checkbox" id="wantsHuman"> Asked for a person</label>
+                <label><input type="checkbox" id="optedOut"> Asked not to be contacted</label>
+                <label><input type="checkbox" id="isJunk"> Not a buyer at all</label>
+                <label><input type="checkbox" id="wentSilent"> Stopped replying</label>
+                <label><input type="checkbox" id="badPhone"> Phone number is not valid</label>
+              </div>
+            </div>
+            <div class="field wide" id="junk-field" hidden>
+              <label for="junkReason">Why not a buyer</label>
+              <select id="junkReason"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="missing-title">
+    <div class="section-head"><h2 id="missing-title">What this page cannot show yet</h2></div>
+    <div class="missing">
+      <div class="card">
+        <h3>Not built</h3>
+        <ul>
+          <li>The bot's side of the chat: the opener, the five questions, answers about projects and prices.</li>
+          <li>Writing a chat's result to the Google Sheet and assigning an agent.</li>
+          <li>Simulated leads, alerts, nudges, and real WhatsApp.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Waiting on settings in .env.local</h3>
+        <ul>
+          <li>Anthropic access, so the app's own model can read and reply.</li>
+          <li>A Supabase project (its URL and secret key), so leads and chats can be saved.</li>
+          <li>An admin password for the real demo page.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
