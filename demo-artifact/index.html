@@ -107,7 +107,7 @@ p { margin: 0; }
 .steps li:last-child { padding-bottom: 0; }
 .steps .num { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
 .steps small { display: block; color: var(--muted); font-size: 13px; }
-.chip { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.chip { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
 .chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .chip.next { border-color: var(--accent); color: var(--accent); }
 .proof { display: flex; flex-direction: column; gap: 14px; }
@@ -173,21 +173,21 @@ button:disabled { opacity: 0.55; cursor: default; }
 .wide { grid-column: 1 / -1; }
 .hint { font-size: 13px; color: var(--muted); min-height: 20px; }
 .tries { display: flex; flex-wrap: wrap; gap: 6px; }
-.tries button { min-height: 30px; padding: 3px 10px; font-weight: 500; background: transparent; color: var(--ink); border-color: var(--line); }
+.tries button { min-height: 32px; padding: 5px 12px; font-weight: 500; background: transparent; color: var(--ink); border-color: var(--line); }
 .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
 .checks label { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
 .checks input { margin-top: 4px; accent-color: var(--accent); }
 .source { font-size: 13px; color: var(--muted); }
 
-.score { border-left: 6px solid var(--tone); background: var(--surface); border-radius: 10px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.score { border: 2px solid var(--tone); background: var(--surface); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
 .score[data-score="Hot"] { --tone: var(--hot); --tone-bg: var(--hot-bg); }
 .score[data-score="Warm"] { --tone: var(--warm); --tone-bg: var(--warm-bg); }
 .score[data-score="Cold"] { --tone: var(--cold); --tone-bg: var(--cold-bg); }
 .score[data-score="Junk"] { --tone: var(--junk); --tone-bg: var(--junk-bg); }
 .score-top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.badge { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--tone); background: var(--tone-bg); padding: 2px 16px; border-radius: 8px; }
+.badge { font-family: var(--display); font-size: 26px; font-weight: 700; color: var(--tone); background: var(--tone-bg); padding: 6px 16px; border-radius: 8px; }
 .five { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
-.five li { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); }
+.five li { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); }
 .five li.in { border: 1px solid var(--accent); color: var(--accent); font-weight: 600; }
 .reasons { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
 .floor { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
