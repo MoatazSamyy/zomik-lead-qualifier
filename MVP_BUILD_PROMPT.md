@@ -46,7 +46,7 @@ Every inbound webhook must be idempotent (store provider message IDs, ignore rep
 
 ## 5. The Google Sheet (already built, do not restructure it)
 
-Spreadsheet ID: `1lYiDQZzkYvCQn_VvgSMvOQR-wTVpHmAY8G7A0DZR75I`
+Spreadsheet ID: your own sheet's ID, in `SHEET_ID` in `.env.local`.
 
 Tab `Leads`, header in row 1, one lead per row, columns in this exact order:
 

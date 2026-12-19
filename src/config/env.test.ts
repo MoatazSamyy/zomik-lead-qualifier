@@ -13,7 +13,7 @@ const demoEnv = {
   SUPABASE_URL: "https://abcdefghijkl.supabase.co",
   SUPABASE_SERVICE_ROLE_KEY: "sb_secret_test_value",
   GOOGLE_SERVICE_ACCOUNT_JSON: JSON.stringify(SERVICE_ACCOUNT_KEY),
-  SHEET_ID: "1lYiDQZzkYvCQn_VvgSMvOQR-wTVpHmAY8G7A0DZR75I",
+  SHEET_ID: "1ExampleSheetIdForTests_xxxxxxxxxxxxxxxxxxxx",
 };
 
 const liveEnv = {

@@ -18,8 +18,9 @@ import { createGoogleSheetsApi, type GoogleSheetsApi } from "@/sheets/google-she
 const account = parseServiceAccount(process.env.GOOGLE_SERVICE_ACCOUNT_JSON ?? "");
 const testSheetId = parseSheetId(process.env.SHEET_ID_TEST ?? "");
 const realSheetId = parseSheetId(process.env.SHEET_ID ?? "");
-/** The team's sheet, from the brief. Refused even if SHEET_ID is not set. */
-const TEAM_SHEET_ID = "1lYiDQZzkYvCQn_VvgSMvOQR-wTVpHmAY8G7A0DZR75I";
+/** The team's sheet, refused as a test target even if SHEET_ID is not set.
+ *  Read from the environment since the repo went public (19/12). */
+const TEAM_SHEET_ID = process.env.TEAM_SHEET_ID ?? "";
 // When either is missing the whole file is skipped; vitest.live.config.mts says why.
 const ready = typeof account !== "string" && testSheetId !== null;
 
